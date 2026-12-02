@@ -1,0 +1,101 @@
+name: 刷新订阅源
+
+# 站点的播放地址带 exp，约 3 小时过期，所以每 2 小时重建一次。
+# GitHub 的定时任务用 UTC，北京时间 = UTC+8。
+# 想更勤：换成两条错开的 cron（每 1.5 小时一次）
+#   - cron: '0 0,3,6,9,12,15,18,21 * * *'
+#   - cron: '30 1,4,7,10,13,16,19,22 * * *'
+# 想更省额度：把上面的 */2 改成 */4（每 4 小时，链接会有过期空窗）。
+on:
+  schedule:
+    - cron: '0 */2 * * *'
+  workflow_dispatch:
+    inputs:
+      pages:
+        description: '每个分类翻几页'
+        default: '1'
+        required: false
+      melon_cats:
+        description: '吃瓜分类 code，逗号分隔（留空用默认）'
+        default: ''
+        required: false
+      min_items:
+        description: '最低条数保护，低于这个数不覆盖线上文件'
+        default: '40'
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-subscription
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    env:
+      PAGES: ${{ github.event.inputs.pages || '1' }}
+      MIN_ITEMS: ${{ github.event.inputs.min_items || '40' }}
+      MELON_CATS: ${{ github.event.inputs.melon_cats || 'qb,jrcg,rmdg,whhl' }}
+      AV_CATS: 'wmjf,zwzm,nthy,dstp,zjkp,lrqb,zndj,zfyh,nysj,swmt,jsjq,dpqj'
+
+    steps:
+      - name: 拉代码
+        uses: actions/checkout@v4
+
+      - name: 装 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 装依赖
+        run: pip install -r requirements.txt
+
+      - name: 采集并生成
+        run: |
+          python scripts/build.py || {
+            echo "::warning title=首次采集失败::60 秒后重试一次"
+            sleep 60
+            python scripts/build.py
+          }
+
+      - name: 写运行摘要
+        if: always()
+        run: |
+          echo "### 本次结果" >> $GITHUB_STEP_SUMMARY
+          if [ -f out/status.json ]; then
+            python - <<'PY' >> $GITHUB_STEP_SUMMARY
+          import json
+          s = json.load(open('out/status.json', encoding='utf-8'))
+          print(f"- 更新时间(UTC): `{s['updated_at']}`")
+          print(f"- 条目数: **{s['items']}**（本轮抓到 {s['collected']}）")
+          print(f"- 耗时: {s['elapsed_sec']}s｜请求 {s['requests']} 次｜429 {s['throttle_429']} 次")
+          sc = s.get('sample_check') or {}
+          flag = '✅' if sc.get('pass') else '❌'
+          print(f"- 抽样播放检查: {flag} {sc.get('ok')}/{sc.get('tested')}")
+          if s['protected']:
+              print(f"- ⚠️ 已保护: {s['reason']}")
+          print("\n| 分类 | 条数 |\n|---|---|")
+          for c in s['categories']:
+              print(f"| {c['name']} | {c['items']} |")
+          PY
+          else
+            echo "没有生成 status.json" >> $GITHUB_STEP_SUMMARY
+          fi
+
+      - name: 提交更新
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add out/
+          if git diff --cached --quiet; then
+            echo "内容无变化，跳过提交"
+            exit 0
+          fi
+          COUNT=$(python -c "import json;print(json.load(open('out/status.json'))['items'])" 2>/dev/null || echo '?')
+          git commit -m "刷新订阅源: ${COUNT} 条 [skip ci]"
+          git pull --rebase --autostash origin ${GITHUB_REF_NAME} || true
+          git push
