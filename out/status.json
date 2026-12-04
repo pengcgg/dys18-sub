@@ -1,31 +1,31 @@
 {
- "updated_at": "2026-12-03T16:17:34Z",
- "items": 322,
- "collected": 322,
+ "updated_at": "2026-12-04T09:30:16Z",
+ "items": 319,
+ "collected": 319,
  "protected": false,
  "reason": "",
- "elapsed_sec": 368.5,
+ "elapsed_sec": 364.6,
  "sample_check": {
   "ok": 3,
   "tested": 3,
   "pass": true,
   "detail": [
    {
-    "title": "反差小母狗皮儿 身穿黑丝高跟自慰 被花臂",
+    "title": "抖音网红OK了老铁Coke 被传恋情钟晨",
     "code": 200,
-    "len": 44144,
+    "len": 18722,
     "ok": true
    },
    {
-    "title": "XVSR-774 男も思わず喘ぐフェラテ",
+    "title": "AV解说 哥哥的女友是男性按摩院的第一红",
     "code": 200,
-    "len": 469208,
+    "len": 16291,
     "ok": true
    },
    {
-    "title": "抖音网红大头私密视频被扒 情趣内衣骚舞流",
+    "title": "推特网红御姐被大屌猛操 彻底失声沦为淫荡",
     "code": 200,
-    "len": 4041,
+    "len": 36673,
     "ok": true
    }
   ]
@@ -35,14 +35,14 @@
    "kind": "melon",
    "code": "qb",
    "name": "吃瓜·黑料吃瓜",
-   "items": 24,
+   "items": 23,
    "detail_calls": 24
   },
   {
    "kind": "melon",
    "code": "jrcg",
    "name": "吃瓜·今日吃瓜",
-   "items": 24,
+   "items": 23,
    "detail_calls": 24
   },
   {
@@ -145,5 +145,5 @@
   }
  ],
  "throttle_429": 0,
- "requests": 208
+ "requests": 206
 }
