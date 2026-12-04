@@ -1,31 +1,31 @@
 {
- "updated_at": "2026-12-04T09:30:16Z",
- "items": 319,
- "collected": 319,
+ "updated_at": "2026-12-04T18:40:02Z",
+ "items": 321,
+ "collected": 321,
  "protected": false,
  "reason": "",
- "elapsed_sec": 364.6,
+ "elapsed_sec": 364.7,
  "sample_check": {
   "ok": 3,
   "tested": 3,
   "pass": true,
   "detail": [
    {
-    "title": "抖音网红OK了老铁Coke 被传恋情钟晨",
+    "title": "ASMR高颜值声控博主陈肩睡不醒 定制黑",
     "code": 200,
-    "len": 18722,
+    "len": 30931,
     "ok": true
    },
    {
-    "title": "AV解说 哥哥的女友是男性按摩院的第一红",
+    "title": "痴女熟女隔壁房间大胆流出边口交边用淫语羞",
     "code": 200,
-    "len": 16291,
+    "len": 285850,
     "ok": true
    },
    {
-    "title": "推特网红御姐被大屌猛操 彻底失声沦为淫荡",
+    "title": "ナンパ連れ込みSEX隠し撮り・そのまま勝",
     "code": 200,
-    "len": 36673,
+    "len": 298659,
     "ok": true
    }
   ]
@@ -35,14 +35,14 @@
    "kind": "melon",
    "code": "qb",
    "name": "吃瓜·黑料吃瓜",
-   "items": 23,
+   "items": 24,
    "detail_calls": 24
   },
   {
    "kind": "melon",
    "code": "jrcg",
    "name": "吃瓜·今日吃瓜",
-   "items": 23,
+   "items": 24,
    "detail_calls": 24
   },
   {
@@ -145,5 +145,5 @@
   }
  ],
  "throttle_429": 0,
- "requests": 206
+ "requests": 208
 }
